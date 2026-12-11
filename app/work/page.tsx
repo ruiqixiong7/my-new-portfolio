@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { projectsData } from '../../data/projects';
 import { useEffect, useState } from 'react';
 
-const categories = [['全部', 'All'], ['编程艺术', 'Coding Arts'], ['游戏', 'Game'], ['AIGC', 'AIGC'], ['UIUX', 'UIUX'], ['品牌设计', 'Brand Design']] as const;
+const categories = [['全部', 'All'], ['编程艺术', 'Coding Arts'], ['游戏', 'Game'], ['AIGC', 'AIGC'], ['UIUX', 'UIUX'], ['品牌设计', 'Brand Design'],['视觉艺术', 'Visual Art']] as const;
 
 // Same grid and filters supplied by the user; only the relative data import is corrected.
 export default function WorkPage() {

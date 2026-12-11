@@ -7,7 +7,6 @@ import styles from './home-v4.module.css';
 
 const titleFont = localFont({ src: './fonts/ruiqi-title.otf', display: 'swap', variable: '--font-v4-inika' });
 
-// Public paths and IDs checked against the supplied project archive.
 const scenes = [
   { id: 'the-cosmic-courier', title: 'The Cosmic Courier', image: '/images/scene1.png', tags: ['空间探索', 'Unity 3D', '游戏体验'] },
   { id: 'film-soup', title: 'Film Soup', image: '/images/filmsoup-1.jpg', tags: ['数字记忆', '影像实验', '实时视觉'] },
@@ -20,7 +19,9 @@ const scenes = [
   { id: 'nameless-current', title: 'Nameless Current', image: '/images/namelesscurrent1.png', tags: ['流动关系', '数字体验', '生成艺术'] },
 ];
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
-const categories = [['全部', 'All'], ['编程艺术', 'Coding Arts'], ['游戏', 'Game'], ['AIGC', 'AIGC'], ['UIUX', 'UIUX'], ['品牌设计', 'Brand Design']] as const;
+
+// 🚀 核心修改点在这里：加上了 ['视觉艺术', 'Visual Art']
+const categories = [['全部', 'All'], ['编程艺术', 'Coding Arts'], ['游戏', 'Game'], ['AIGC', 'AIGC'], ['UIUX', 'UIUX'], ['品牌设计', 'Brand Design'], ['视觉艺术', 'Visual Art']] as const;
 
 export default function HomePage() {
   const glassId = `ruiqi-glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -51,7 +52,6 @@ export default function HomePage() {
     let frame = 0;
     let last = performance.now();
     let alive = true;
-    // Measure the actual loaded typeface, including its fallback, before fitting.
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     let emWidth = 8;
@@ -77,7 +77,6 @@ export default function HomePage() {
       heading.style.fontSize = `${size}px`;
       heading.style.letterSpacing = `${tracking}em`;
       heading.style.lineHeight = String(lineHeight);
-      // Preserve the supplied font; animate its glass edge instead of synthesizing font weights.
       heading.style.setProperty('--glass-edge', `${0.6 + morph * Math.min(1.1, size * 0.012)}px`);
       heading.style.height = `${size * 2.3}px`;
       heading.style.top = `${Math.min(height - size * 1.15 - 64, centerY)}px`;
@@ -101,7 +100,7 @@ export default function HomePage() {
         card.setAttribute('aria-hidden', String(index !== nearest));
         const artwork = card.querySelector('img');
         if (artwork) artwork.style.clipPath = 'none';
-});
+      });
     };
     const tick = (now: number) => {
       frame = 0;
@@ -111,7 +110,6 @@ export default function HomePage() {
         const goal = origin + snap * height;
         const diff = goal - window.scrollY;
         if (Math.abs(diff) < 1 || reduced.matches) { window.scrollTo(0, goal); snap = null; }
-        // Browsers round scroll positions: a sub-pixel tail must not stall forever.
         else window.scrollTo(0, window.scrollY + Math.sign(diff) * Math.min(Math.abs(diff), Math.max(1, Math.abs(diff) * (1 - Math.exp(-dt / 150)))));
       }
       const target = clamp((window.scrollY - origin) / height, 0, scenes.length - 1);
@@ -181,7 +179,6 @@ export default function HomePage() {
             <Link key={scene.id} ref={(node) => { cards.current[index] = node; }} href={`/work/${scene.id}`}
               className={styles.artwork} aria-label={`查看 ${scene.title}`} tabIndex={index === active ? 0 : -1}
               style={{ transform: `translate(-50%, -50%) translateY(${index * 58}svh)`, zIndex: 20 - index }}>
-              {/* Native img keeps public paths independent of next/image configuration. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={scene.image} alt={scene.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" draggable={false} />
             </Link>
@@ -215,6 +212,3 @@ export default function HomePage() {
     </main>
   );
 }
-
-
-
