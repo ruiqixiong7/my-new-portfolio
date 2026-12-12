@@ -187,6 +187,7 @@ export const projectsData: Project[] = [
     // 建议这里换成你真实的缩略图路径
     thumbnail: "/images/castle-thumb.jpg", 
     description: "本作品是一次现代与古典音乐的交响碰撞。以音乐为底层逻辑，运用 AI 图像生成与 TouchDesigner 实时交互技术，将声波转化为动态视觉。现场辅以舞者的肢体演绎，光影与舞步交织,构建出一个声、画、舞合一的沉浸式空间氛围,探讨听觉与视觉的边界.This project explores a dynamic collision between modern and classical music. Driven by the musical composition, it utilizes AI generation and TouchDesigner to transform soundwaves into real-time dynamic visuals. Complemented by live dancer performances, the intertwining of light, shadow, and movement constructs an immersive spatial atmosphere, blurring the boundaries between auditory and visual perception.",
+    externalUrl: "https://www.youtube.com/embed/Te2JFbdhFaM?autoplay=1&mute=1",
     mainMedia: [
       { type: "video", url: "/videos/castle vj.mp4" },
       // ⚠️ 注意：因为你的详情页组件必须读取图片，建议在这加一张你的视频截图或封面，否则可能报错
@@ -214,7 +215,7 @@ export const projectsData: Project[] = [
     year: "2024",
     thumbnail: "/images/box1.jpg",
     description: "An immersive spatial experience exploring the boundaries of sound and vision.",
-    externalUrl: "https://youtu.be/3GMP8ZMdXg8?si=0ZTx39wv5FnUE3mP", // 👈 换成你的链接
+    externalUrl: "https://www.youtube.com/embed/3GMP8ZMdXg8?autoplay=1&mute=1", // 👈 换成你的链接
     externalUrlText: "WATCH ON YOUTUBE",
     mainMedia: [
       { type: "image", url: "/images/box1.jpg" },
@@ -236,13 +237,14 @@ export const projectsData: Project[] = [
     year: "2024",
     thumbnail: "/images/head1.jpg",
     description: "A visual exploration of internal fragmentation and identity.",
+    externalUrl: "https://www.youtube.com/embed/gco89FV0mCs?autoplay=1&mute=1",
     mainMedia: [
       { type: "image", url: "/images/head1.jpg" },
       { type: "image", url: "/images/head2.jpg" },
       { type: "image", url: "/images/head3.jpg" },
       { type: "image", url: "/images/head4.jpg" },
       // 如果你要加视频，请确认文件名无误，用下面这行：
-      { type: "video", url: "/videos/selfdissociation 0805.mp4" },
+      
     ]
   },
 
@@ -257,7 +259,7 @@ export const projectsData: Project[] = [
     year: "2024",
     thumbnail: "/images/city1.jpg",
     description: "An interactive exploration of urban visual noise and graffiti culture.",
-    externalUrl: "https://youtu.be/9PNvE-8JuWY?si=EAg4U1DEyvONHGa3", // 👈 换成你的链接
+    externalUrl: "https://www.youtube.com/embed/9PNvE-8JuWY?autoplay=1&mute=1",
     externalUrlText: "WATCH ON YOUTUBE",
     mainMedia: [
       { type: "image", url: "/images/city1.jpg" },

@@ -181,7 +181,18 @@ export default function ProjectContent() {
                 {isFakeHuman && ( <div className="pt-4"> <a href="https://ruiqi-xiong.itch.io/fake-human-manufacturing-factory" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full text-center px-6 py-4 bg-[#ff5544] hover:bg-[#ff3322] text-white font-mono text-xs font-bold tracking-widest uppercase rounded shadow-[0_4px_25px_rgba(255,85,68,0.25)] transition-all duration-300 transform hover:-translate-y-0.5"> PLAY ON ITCH.IO ↗ </a> </div> )}
                 {isGossip && ( <div className="pt-4"> <a href="https://gossip-garden-new-1.onrender.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full text-center px-6 py-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-mono text-xs font-bold tracking-widest uppercase rounded shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"> LAUNCH PROJECT ↗ </a> </div> )}
                 {!isCustom && project.githubUrl && ( <div className="pt-2"> <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full md:w-auto px-6 py-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-mono text-xs font-bold tracking-widest uppercase rounded transition-all duration-300 transform hover:-translate-y-0.5"> Connect to GitHub → </a> </div> )}
-                {!isCustom && project.externalUrl && ( <div className="pt-2"> <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-full text-center px-6 py-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-mono text-xs font-bold tracking-widest uppercase rounded shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"> {project.externalUrlText || 'LAUNCH PROJECT'} ↗ </a> </div> )}
+              {!isCustom && project.externalUrl && (
+                <div className="pt-4 w-full aspect-video">
+                  <iframe
+                    src={project.externalUrl}
+                    title={project.title}
+                    className="w-full h-full rounded-lg shadow-lg"
+                    frameBorder="0"
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              )}
               </div>
             </div>
 
